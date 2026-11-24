@@ -56,7 +56,7 @@ Use composite tenant FKs throughout. Store provider credentials in Edge Function
 - Record who/what captured consent, timestamp, channel, purpose, policy/template version, and evidence reference. Store opt-out events as append-only history with current effective state.
 - Support channel-specific unsubscribe: email unsubscribe link/headers, SMS STOP/keyword handling where provider/country supports it, and WhatsApp opt-out/callback keywords. Apply immediately to future matching jobs and recheck state at send time.
 - Transactional/account reminders and promotional marketing have different categories and preferences. Never reclassify marketing as transactional to bypass opt-out.
-- Avoid sending ledger details in push/SMS lock-screen previews. Use minimal text such as “A payment reminder is available in RKH Ledger”; link to authenticated app if useful.
+- Avoid sending ledger details in push/SMS lock-screen previews. Use minimal text such as “A payment reminder is available in Hisab”; link to authenticated app if useful.
 - Local rules, provider terms and consent expectations vary by jurisdiction and channel. Obtain legal/product review before enabling each market/channel; this design does not determine compliance.
 
 ## Internal supplier payment alerts

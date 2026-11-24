@@ -41,7 +41,8 @@ import { SahakariPage, SahakariProvider } from "./components/Sahakari";
 import { UserManagement, type UserRole, type Permission } from "./components/UserManagement";
 import { StaffOverview } from "./components/StaffOverview";
 import NepaliDate from "nepali-date-converter";
-const ledgerMark = `${import.meta.env.BASE_URL}brand/logo.png`;
+const ledgerMark = `${import.meta.env.BASE_URL}brand/icon-512.png`;
+const hisabLogo = `${import.meta.env.BASE_URL}brand/logo.png`;
 import statementFontUrl from "./assets/NotoSansDevanagariUI-Regular.ttf?url";
 
 type EntryType = "PURCHASE" | "PAYMENT";
@@ -304,12 +305,10 @@ function Shell({
         >
           <img className="brand-mark" src={ledgerMark} alt="" />
 
-          <strong>RKH Ledger</strong>
+          <strong>Hisab</strong>
 
           <small>
-            RKH SUPPLIERS ·
-            <br />
-            KATHMANDU
+            EVERY NUMBER HAS A PLACE
           </small>
         </button>
 
@@ -346,8 +345,8 @@ function Shell({
 
       <main className={`reference-main${active === "dashboard" ? " dashboard-main" : ""}`}>
         <div className="profile-toolbar" ref={menuRef}>
-          <button type="button" className="mobile-brand" onClick={() => go("dashboard")} aria-label="RKH Ledger dashboard">
-            <img src={ledgerMark} alt="" /><span>RKH Ledger</span>
+          <button type="button" className="mobile-brand" onClick={() => go("dashboard")} aria-label="Hisab dashboard">
+            <img src={ledgerMark} alt="" /><span>Hisab</span>
           </button>
           <div className="profile-toolbar-actions">
           <button type="button" className="notification-bell" aria-label="Open notifications" title="Notifications" onClick={() => { setMenuOpen(false); go("inbox"); }}><Bell size={20} /></button>
@@ -2370,12 +2369,11 @@ function Login() {
       <main className="login-shell">
         <form className="login-panel" onSubmit={submit}>
             <div className="login-lockup">
-              <img className="login-logo brand-mark" src={ledgerMark} alt="RKH Ledger" />
-              <span>RKH Ledger</span>
+              <img className="login-logo brand-wordmark" src={hisabLogo} alt="Hisab — Every number has a place." />
             </div>
             <div className="login-heading">
               <h1>Sign in</h1>
-              <p>Use your RKH Suppliers account to continue.</p>
+              <p>Use your Hisab account to continue.</p>
             </div>
 
             <div className="login-fields">
@@ -2432,9 +2430,9 @@ function Login() {
             </button>
 
             <p className="login-security">
-              Authorized access for RKH Suppliers.
+              Authorized access for Hisab.
             </p>
-            <p className="login-footnote">RKH Suppliers · Kathmandu, Nepal</p>
+            <p className="login-footnote">Hisab · Every number has a place.</p>
         </form>
       </main>
     </div>
@@ -2444,7 +2442,7 @@ function Login() {
 function LoadingScreen({ title, detail }: { title: string; detail: string }) {
   return <main className="app-loading" aria-live="polite" aria-busy="true">
     <section className="app-loading-card">
-      <img src={ledgerMark} alt="RKH Ledger" />
+      <img src={ledgerMark} alt="Hisab" />
       <span className="app-loading-spinner" aria-hidden="true" />
       <h1>{title}</h1>
       <p>{detail}</p>
@@ -3079,7 +3077,7 @@ export default function App() {
   /* AUTH LOADING */
 
   if (authenticated === null) {
-    return <LoadingScreen title="Opening RKH Ledger" detail="Checking your secure session" />;
+    return <LoadingScreen title="Opening Hisab" detail="Checking your secure session" />;
   }
 
   /* LOGIN */

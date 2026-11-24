@@ -61,7 +61,7 @@ No critical issue was confirmed from the reviewed code. This is not a claim that
 ### M5 — Membership creation does not support joining existing Auth users
 
 - **Evidence:** `create-user` creates a new Auth identity and then membership; no invite/accept flow for an existing Auth user is implemented in this change.
-- **Impact:** A person with an existing RKH Ledger login cannot be added to another business through the implemented employee flow; future multi-business account support is incomplete operationally.
+- **Impact:** A person with an existing Hisab login cannot be added to another business through the implemented employee flow; future multi-business account support is incomplete operationally.
 - **Correction:** Add secure invitation and acceptance flow that inserts membership only after authorized invitation/verified identity.
 
 ## Low

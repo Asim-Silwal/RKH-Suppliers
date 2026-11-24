@@ -1,4 +1,4 @@
-# Target architecture: RKH Ledger SaaS
+# Target architecture: Hisab SaaS
 
 **Status:** Design proposal only. No application or database changes were made. Review these decisions before implementation.
 

@@ -118,7 +118,7 @@ export function NotificationSettings({ userId, onClose }: { userId: string; onCl
   return createPortal(<div className="notification-backdrop"><section className="notification-dialog" role="dialog" aria-modal="true" aria-labelledby="notification-heading">
     <button className="notification-close" aria-label="Close notifications" onClick={onClose}><X size={20} /></button>
     <span className="notification-symbol"><Bell size={24} /></span><h2 id="notification-heading">Device notifications</h2>
-    <p>Receive updates from RKH Suppliers on this device, even when the app is closed.</p>
+    <p>Receive updates from Hisab on this device, even when the app is closed.</p>
     {homeScreen ? <p className="notification-note">On iPhone, open this app from your Home Screen to enable notifications. Requires iOS 16.4 or later.</p> : !supported ? <p className="notification-note">This browser does not support push notifications. Try an up-to-date browser or your iPhone Home Screen app.</p> : <>
       <div className="notification-status"><span className={enabled ? "notification-dot on" : "notification-dot"} />{enabled ? "Enabled on this device" : "Off on this device"}</div>
       <p className="notification-note">Messages may appear on your Lock Screen. You can adjust previews in your device settings.</p>
@@ -187,7 +187,7 @@ export function NotificationSender({ users }: { users: Recipient[] }) {
       <p className="notification-note">This sends immediately. Messages may be visible on recipients’ Lock Screens.</p>
       <button className="admin-primary-button" disabled={busy || !title.trim() || !body.trim()}><Send size={16} />{busy ? "Sending…" : "Send notification"}</button>
       {error && <p role="alert" className="notification-error">{error}</p>}{result && <p role="status">{result}</p>}
-    </form><aside className="notification-preview"><small>NOTIFICATION PREVIEW</small><div><img src={`${import.meta.env.BASE_URL}brand/icon-192.png`} alt="" /><span><small>RKH SUPPLIERS · now</small><strong>{title || "Your notification title"}</strong><p>{body || "Your message will appear here."}</p></span></div><p>Delivery depends on device permission, connectivity, and Focus settings.</p></aside></div>
+    </form><aside className="notification-preview"><small>NOTIFICATION PREVIEW</small><div><img src={`${import.meta.env.BASE_URL}brand/icon-192.png`} alt="" /><span><small>HISAB · now</small><strong>{title || "Your notification title"}</strong><p>{body || "Your message will appear here."}</p></span></div><p>Delivery depends on device permission, connectivity, and Focus settings.</p></aside></div>
     <div className="notification-history"><div><h3>Recent sends</h3><button type="button" onClick={() => void refresh().catch(e => setError(e.message))}>Refresh</button></div>{!history.length ? <p>No notifications sent yet.</p> : history.map(item => <article key={item.id}><strong>{item.title}</strong><small>{new Date(item.created_at).toLocaleString()}</small><p>{item.status === "sending" ? "Processing / outcome not yet confirmed" : `${item.accepted} accepted · ${item.failed} failed · ${item.expired} expired`}</p></article>)}</div>
   </div>;
 }

@@ -40,7 +40,7 @@ Routes are selected from the first one or two path segments in `currentRoute()` 
 | `/notifications` | Send push/inbox notices (owner-gated in the UI) |
 | `/inbox` | User notification inbox |
 
-**Inferred from implementation:** There is no distinct signup, onboarding, subscription, billing, business settings, or audit-log route in the committed app. The sign-in screen describes authorized RKH Suppliers users; accounts are created administratively.
+**Inferred from implementation:** There is no distinct signup, onboarding, subscription, billing, business settings, or audit-log route in the committed app. The Hisab sign-in screen is for authorized users; accounts are created administratively.
 
 ## Repository state and scope caveat
 
