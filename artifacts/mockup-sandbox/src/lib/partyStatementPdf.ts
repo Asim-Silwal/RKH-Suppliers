@@ -80,14 +80,11 @@ function wrapText(value: string, latin: PDFFont, devanagari: PDFFont, size: numb
   return lines.length ? lines : [""];
 }
 
-function drawBase(page: PDFPage, party: StatementParty, period: string, font: PDFFont, devanagari: PDFFont, bold: PDFFont) {
+function drawBase(page: PDFPage, logo: import("pdf-lib").PDFImage, party: StatementParty, period: string, font: PDFFont, devanagari: PDFFont, bold: PDFFont) {
   const isSupplier = party.partyType === "supplier";
   const accountType = isSupplier ? "SUPPLIER" : "CUSTOMER";
   const headers = ["Date (BS / AD)", "Description", "Ref.", isSupplier ? "Purchases" : "Sales", "Payments", "Balance"];
-  page.drawRectangle({ x: MARGIN, y: HEIGHT - 67, width: 36, height: 36, color: NAVY });
-  drawText(page, "RKH", 41, 40, 11, bold, WHITE);
-  drawText(page, "RKH SUPPLIERS", 83, 28, 18, bold);
-  drawText(page, "KATHMANDU, NEPAL", 84, 51, 8, font, MUTED);
+  page.drawImage(logo, { x: MARGIN, y: HEIGHT - 64, width: 135, height: 45 });
   drawRight(page, `${accountType} ACCOUNT STATEMENT`, WIDTH - MARGIN, 32, 10, bold);
   page.drawLine({ start: { x: MARGIN, y: HEIGHT - 76 }, end: { x: WIDTH - MARGIN, y: HEIGHT - 76 }, thickness: 1, color: NAVY });
 
@@ -110,7 +107,7 @@ function drawBase(page: PDFPage, party: StatementParty, period: string, font: PD
     x += COLUMNS[index];
   });
   page.drawLine({ start: { x: MARGIN, y: HEIGHT - 795 }, end: { x: WIDTH - MARGIN, y: HEIGHT - 795 }, thickness: 0.6, color: rgb(0.79, 0.84, 0.91) });
-  drawText(page, `RKH Suppliers  |  ${isSupplier ? "Supplier" : "Customer"} account statement`, MARGIN, 801, 7, font, MUTED);
+  drawText(page, `Hisab  |  ${isSupplier ? "Supplier" : "Customer"} account statement`, MARGIN, 801, 7, font, MUTED);
 }
 
 export async function createPartyStatementPdf(party: StatementParty, entries: StatementEntry[], fontBytes: Uint8Array) {
@@ -118,11 +115,13 @@ export async function createPartyStatementPdf(party: StatementParty, entries: St
   const accountType = isSupplier ? "supplier" : "customer";
   const document = await PDFDocument.create();
   document.registerFontkit(fontkit);
+  const logoBytes = new Uint8Array(await (await fetch(`${import.meta.env.BASE_URL}brand/logo.png`)).arrayBuffer());
+  const logo = await document.embedPng(logoBytes);
   const font = await document.embedFont(StandardFonts.Helvetica);
   const devanagari = await document.embedFont(fontBytes, { subset: true });
   const bold = await document.embedFont(StandardFonts.HelveticaBold);
   document.setTitle(`${party.name} - ${accountType} statement`);
-  document.setAuthor("RKH Suppliers");
+  document.setAuthor("Hisab");
   document.setSubject(`${isSupplier ? "Supplier" : "Customer"} account statement`);
 
   const ordered = [...entries].sort((a, b) => a.ad.localeCompare(b.ad) || (a.type === b.type ? 0 : a.type === "PURCHASE" ? -1 : 1));
@@ -130,7 +129,7 @@ export async function createPartyStatementPdf(party: StatementParty, entries: St
   const pages: PDFPage[] = [];
   const newPage = () => {
     const page = document.addPage([WIDTH, HEIGHT]);
-    drawBase(page, party, period, font, devanagari, bold);
+    drawBase(page, logo, party, period, font, devanagari, bold);
     pages.push(page);
     return page;
   };

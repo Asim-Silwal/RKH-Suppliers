@@ -88,11 +88,13 @@ function wrap(value: string, font: PDFFont, devanagari: PDFFont, size: number, w
 export async function createSahakariPdf(data: SahakariPdfData, fontBytes: Uint8Array) {
   const document = await PDFDocument.create();
   document.registerFontkit(fontkit);
+  const logoBytes = new Uint8Array(await (await fetch(`${import.meta.env.BASE_URL}brand/logo.png`)).arrayBuffer());
+  const logo = await document.embedPng(logoBytes);
   const font = await document.embedFont(StandardFonts.Helvetica);
   const bold = await document.embedFont(StandardFonts.HelveticaBold);
   const devanagari = await document.embedFont(fontBytes, { subset: true });
   document.setTitle(`${data.cooperativeName} - Daily records (${data.period})`);
-  document.setAuthor("RKH Suppliers");
+  document.setAuthor("Hisab");
   document.setSubject("Sahakari daily savings records - BS dates");
 
   const deposited = data.rows.filter((row) => row.status === "Deposited");
@@ -102,10 +104,8 @@ export async function createSahakariPdf(data: SahakariPdfData, fontBytes: Uint8A
   const addPage = () => {
     const page = document.addPage([WIDTH, HEIGHT]);
     pages.push(page);
-    page.drawRectangle({ x: MARGIN, y: HEIGHT - 56, width: 36, height: 36, color: NAVY });
-    drawText(page, "RKH", MARGIN + 5, 31, 10, bold, WHITE);
-    drawText(page, "RKH SUPPLIERS", MARGIN + 47, 21, 16, bold);
-    drawText(page, "SAHAKARI DAILY RECORDS", MARGIN + 47, 43, 8, font, MUTED);
+    page.drawImage(logo, { x: MARGIN, y: HEIGHT - 54, width: 120, height: 40 });
+    drawText(page, "SAHAKARI DAILY RECORDS", MARGIN + 132, 39, 8, font, MUTED);
     drawRight(page, `Generated ${data.generatedBs} BS`, WIDTH - MARGIN, 28, 8, font, MUTED);
     page.drawLine({ start: { x: MARGIN, y: HEIGHT - 67 }, end: { x: WIDTH - MARGIN, y: HEIGHT - 67 }, thickness: 1, color: LINE });
 

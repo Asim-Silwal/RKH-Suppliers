@@ -29,11 +29,13 @@ function right(page: PDFPage, value: string, edge: number, top: number, size: nu
 export async function createLedgerExportPdf(exportData: LedgerExport, fontBytes: Uint8Array) {
   const document = await PDFDocument.create();
   document.registerFontkit(fontkit);
+  const logoBytes = new Uint8Array(await (await fetch(`${import.meta.env.BASE_URL}brand/logo.png`)).arrayBuffer());
+  const logo = await document.embedPng(logoBytes);
   const font = await document.embedFont(StandardFonts.Helvetica);
   const bold = await document.embedFont(StandardFonts.HelveticaBold);
   const devanagari = await document.embedFont(fontBytes, { subset: true });
   document.setTitle(exportData.title);
-  document.setAuthor("RKH Suppliers");
+  document.setAuthor("Hisab");
 
   const columns = exportData.headers.length;
   const tableWidth = WIDTH - MARGIN * 2;
@@ -42,10 +44,8 @@ export async function createLedgerExportPdf(exportData: LedgerExport, fontBytes:
   const drawPage = () => {
     const page = document.addPage([WIDTH, HEIGHT]);
     pages.push(page);
-    page.drawRectangle({ x: MARGIN, y: HEIGHT - 56, width: 34, height: 34, color: NAVY });
-    text(page, "RKH", MARGIN + 5, 33, 10, bold, rgb(1, 1, 1));
-    text(page, "RKH SUPPLIERS", MARGIN + 48, 25, 17, bold);
-    text(page, exportData.title.toUpperCase(), MARGIN + 48, 48, 8, font, MUTED);
+    page.drawImage(logo, { x: MARGIN, y: HEIGHT - 53, width: 130, height: 43.4 });
+    text(page, exportData.title.toUpperCase(), MARGIN + 145, 35, 8, font, MUTED);
     right(page, exportData.period, WIDTH - MARGIN, 30, 9, font, MUTED);
     page.drawLine({ start: { x: MARGIN, y: HEIGHT - 72 }, end: { x: WIDTH - MARGIN, y: HEIGHT - 72 }, thickness: 1, color: rgb(0.82, 0.85, 0.90) });
     page.drawRectangle({ x: MARGIN, y: HEIGHT - 96, width: tableWidth, height: 24, color: BLUE });
@@ -70,7 +70,7 @@ export async function createLedgerExportPdf(exportData: LedgerExport, fontBytes:
     top += 23;
   });
   pages.forEach((item, index) => {
-    text(item, "RKH Suppliers | Generated from RKH Ledger", MARGIN, HEIGHT - 27, 7, font, MUTED);
+    text(item, "Hisab | Every number has a place.", MARGIN, HEIGHT - 27, 7, font, MUTED);
     right(item, `Page ${index + 1} of ${pages.length}`, WIDTH - MARGIN, HEIGHT - 27, 7, font, MUTED);
   });
   return document.save();

@@ -516,8 +516,8 @@ button:disabled { cursor: not-allowed; opacity: .55; transform: none; }
 @media (max-width: 600px) { .dashboard-filter { margin-top: 0; }.period-tabs { width: 100%; }.period-tabs button { flex: 1; padding: 7px 4px; }.period-range { margin-left: 0; }.custom-range > div { flex: 1 1 140px; } }
 @media (max-width: 600px) { .party-header-info > div { flex: 1 1 100%; }.party-toolbar { flex-direction: column; align-items: stretch; }.party-back-button { align-self: flex-start; }.party-toolbar .party-actions { justify-content: flex-start; flex-wrap: wrap; } }
 @media (max-width: 600px) { .period-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.reference-brand .brand-mark { display: block; grid-row: span 2; width: 44px; height: 44px; border-radius: 11px; }
-.login-logo.brand-mark { display: block; width: 58px; height: 58px; border: 0; border-radius: 13px; background: transparent; }
+.reference-brand .brand-mark { display: block; grid-row: span 2; width: 44px; height: 44px; border-radius: 11px; background: #fff; object-fit: contain; }
+.login-logo.brand-wordmark { display: block; width: min(230px, 100%); height: auto; max-height: 82px; margin: 0 auto; border: 0; border-radius: 0; object-fit: contain; }
 @media (max-width: 600px) { .reference-brand .brand-mark { width: 38px; height: 38px; } }
 .profile-toolbar { position: relative; display: flex; justify-content: flex-end; margin: -28px 0 18px; z-index: 30; }
 .profile-trigger { width: 40px; height: 40px; padding: 0; border: 1px solid #c9c9c9; border-radius: 50%; background: #fff; cursor: pointer; }

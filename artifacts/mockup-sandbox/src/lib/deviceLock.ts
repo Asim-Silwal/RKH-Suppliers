@@ -30,8 +30,8 @@ export async function enrollDevice(id: string, email: string): Promise<DeviceCre
   const nonce = challenge();
   const credential = await navigator.credentials.create({ publicKey: {
     challenge: nonce,
-    rp: { id: location.hostname, name: "RKH Ledger" },
-    user: { id: new TextEncoder().encode(id), name: email, displayName: "RKH Ledger app lock" },
+    rp: { id: location.hostname, name: "Hisab" },
+    user: { id: new TextEncoder().encode(id), name: email, displayName: "Hisab app lock" },
     pubKeyCredParams: [{ type: "public-key", alg: -7 }],
     authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "required", userVerification: "required" },
     attestation: "none", timeout: 60000,
