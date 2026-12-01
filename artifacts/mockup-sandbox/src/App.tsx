@@ -69,6 +69,7 @@ type Party = {
   company?: string;
   contact?: string;
   location?: string;
+  panNumber?: string;
   notes?: string;
 };
 
@@ -158,13 +159,14 @@ const findPartyByRoute = (parties: Party[], segment: string) =>
   parties.find((party) => partySegment(party, parties) === segment);
 
 const matchingParties = (parties: Party[], query: string) =>
-  parties.filter((party) => `${party.name} ${party.company ?? ""} ${party.contact ?? ""}`.toLowerCase().includes(query.trim().toLowerCase()));
+  parties.filter((party) => `${party.name} ${party.company ?? ""} ${party.contact ?? ""} ${party.panNumber ?? ""}`.toLowerCase().includes(query.trim().toLowerCase()));
 
 const partyPhoneIsValid = (contact: string) => !contact.trim() || /^\d{10}$/.test(contact.trim());
+const partyPanIsValid = (panNumber: string) => !panNumber.trim() || /^\d{9}$/.test(panNumber.trim());
 
 const partySaveErrorMessage = (message: string) =>
-  /party_type/i.test(message)
-    ? "Supplier setup needs the party type database update. Apply the included Supabase migration, then try again."
+  /(party_type|pan_number)/i.test(message)
+    ? "Party details need a database update. Apply the included Supabase migration, then try again."
     : message || "Please try again.";
 
 const balanceCache = new WeakMap<Entry[], Map<string, number>>();
@@ -1160,6 +1162,7 @@ function AddParty({
     company: "",
     contact: "",
     location: "",
+    panNumber: "",
     notes: "",
   });
 
@@ -1178,6 +1181,11 @@ function AddParty({
 
     if (!partyPhoneIsValid(form.contact)) {
       setError("Contact number must be exactly 10 digits.");
+      return;
+    }
+
+    if (!partyPanIsValid(form.panNumber)) {
+      setError("PAN number must contain exactly 9 digits.");
       return;
     }
 
@@ -1285,7 +1293,20 @@ function AddParty({
           </FormField>
         </div>
 
-        <div className="form-step-heading form-optional-heading"><span>2</span><div><strong>Extra context</strong><small>Optional notes stay with this party.</small></div></div>
+        <div className="form-step-heading form-optional-heading"><span>2</span><div><strong>Tax details</strong><small>Add this party’s 9-digit PAN if available.</small></div></div>
+        <FormField label="PAN number">
+          <input
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={9}
+            value={form.panNumber}
+            onChange={(event) => setForm({ ...form, panNumber: event.target.value.replace(/\D/g, "").slice(0, 9) })}
+            placeholder="9-digit PAN number"
+          />
+        </FormField>
+
+        <div className="form-step-heading form-optional-heading"><span>3</span><div><strong>Extra context</strong><small>Optional notes stay with this party.</small></div></div>
         <FormField label="Notes">
           <textarea
             value={form.notes}
@@ -1897,6 +1918,11 @@ function EditParty({
       return;
     }
 
+    if (!partyPanIsValid(form.panNumber ?? "")) {
+      setError("PAN number must contain exactly 9 digits.");
+      return;
+    }
+
     setSaving(true);
     setError("");
 
@@ -2002,7 +2028,20 @@ function EditParty({
           </FormField>
         </div>
 
-        <div className="form-step-heading form-optional-heading"><span>2</span><div><strong>Extra context</strong><small>Optional notes stay with this party.</small></div></div>
+        <div className="form-step-heading form-optional-heading"><span>2</span><div><strong>Tax details</strong><small>Add this party’s 9-digit PAN if available.</small></div></div>
+        <FormField label="PAN number">
+          <input
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={9}
+            value={form.panNumber ?? ""}
+            onChange={(event) => setForm({ ...form, panNumber: event.target.value.replace(/\D/g, "").slice(0, 9) })}
+            placeholder="9-digit PAN number"
+          />
+        </FormField>
+
+        <div className="form-step-heading form-optional-heading"><span>3</span><div><strong>Extra context</strong><small>Optional notes stay with this party.</small></div></div>
         <FormField label="Notes">
           <textarea
             value={form.notes || ""}
@@ -2185,6 +2224,10 @@ function PartyDetail({
         <div>
           <Phone size={17} aria-hidden="true" />
           <span><small>Contact number</small><strong>{party.contact || "Not provided"}</strong></span>
+        </div>
+        <div>
+          <FileText size={17} aria-hidden="true" />
+          <span><small>PAN number</small><strong>{party.panNumber || "Not provided"}</strong></span>
         </div>
         <div>
           <MapPin size={17} aria-hidden="true" />
@@ -2669,7 +2712,7 @@ export default function App() {
     ] = await Promise.all([
       supabase
         .from("parties")
-        .select("id, party_type, name, company_name, contact, location, notes")
+        .select("id, party_type, name, company_name, contact, location, pan_number, notes")
         .order("name"),
 
       supabase
@@ -2723,6 +2766,8 @@ export default function App() {
             party.contact ?? "",
           location:
             party.location ?? "",
+          panNumber:
+            party.pan_number ?? "",
           notes: party.notes ?? "",
         }),
       );
@@ -2784,11 +2829,15 @@ export default function App() {
             party.location?.trim() ||
             null,
 
+          pan_number:
+            party.panNumber?.trim() ||
+            null,
+
           notes:
             party.notes?.trim() ||
             null,
         })
-        .select("id, party_type, name, company_name, contact, location, notes")
+        .select("id, party_type, name, company_name, contact, location, pan_number, notes")
         .single();
 
     if (error) {
@@ -2814,6 +2863,9 @@ export default function App() {
 
         location:
           data.location ?? "",
+
+        panNumber:
+          data.pan_number ?? "",
 
         notes:
           data.notes ?? "",
@@ -2847,6 +2899,10 @@ export default function App() {
 
           location:
             party.location?.trim() ||
+            null,
+
+          pan_number:
+            party.panNumber?.trim() ||
             null,
 
           notes:
