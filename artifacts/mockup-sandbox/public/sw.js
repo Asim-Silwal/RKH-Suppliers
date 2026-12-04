@@ -4,7 +4,7 @@ self.addEventListener('activate', event => event.waitUntil(self.clients.claim())
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data?.json() || {}; } catch { /* Show a safe fallback. */ }
-  event.waitUntil(self.registration.showNotification(data.title || 'RKH Suppliers', {
+  event.waitUntil(self.registration.showNotification(data.title || 'Hisab', {
     body: data.body || 'You have a new notification.',
     icon: new URL('brand/icon-192.png', self.registration.scope).href,
     tag: data.id || 'rkh-notification',
